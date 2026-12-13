@@ -306,6 +306,7 @@ saveContentBtn.addEventListener("click", async () => {
     await db.ref("content/greenhouse").update({
       title,
       description: contentDescription.value.trim(),
+      reward: null, // removes the obsolete score-reward field on the next save
       updatedAt: Date.now()
     });
     showMsg(contentMsg, "Saved.", false);
